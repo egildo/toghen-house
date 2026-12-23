@@ -4,7 +4,7 @@
 
 ## Where this comes from
 
-The review of December 2026 left 34 findings that no written rule settles. The rulings still open from November were read again beside them, against the code as it is today, and the two lists became one of thirty.
+The review of December 2026 left 34 findings that no written rule settles. The rulings still open from November were read again beside them, against the code as it is today, and the two lists became one of thirty. The review of the fixes added five.
 
 ## The whole picture
 
@@ -142,7 +142,7 @@ In each list, *a* is the recommendation.
 ### Releases, and the small ones
 
 29. **Two doors to npm left ajar.** gosfuig installs and tests in the same job that may publish, so a dependency's code could publish. And in every package a tag that is not on `main` publishes all the same.
-    - a. Close both: gosfuig takes house's two-job workflow, and a tag must be on `main`. A patch from an old branch is no longer possible.
+    - a. Close both: gosfuig takes house's two-job workflow, and a tag must be on `main`. A patch from an old branch is no longer possible. The check of the tag has to be a rule of the GitHub environment that npm trusts: a step in the workflow can be edited out in the tag itself.
     - b. Only gosfuig.
     - c. Leave both.
 30. **Seven small ones, one yes.** "30 yes", or "30 yes, not d".
@@ -153,6 +153,28 @@ In each list, *a* is the recommendation.
     - e. ui and figma declare the licence `MIT AND OFL-1.1`, since they embed fonts under the second.
     - f. Two things stay as they are, and the docs say so: ui's `cursor` tokens, for which the standard has no type, and the lock written before the check with `--use`, since what it records is true either way.
     - g. The two project names the November review found go on the purity list, and in the mirrors' secret.
+
+### Five that came from the review of the fixes
+
+31. **A component file that says two things about one size.** `width=200` beside "fill the parent"; "fill" on a layer placed by hand; a size outside its own minimum or maximum; a text that sizes itself and is also given a size. In FigCraft each of these is written again on every run, or reads as a hand edit.
+    - a. The check refuses the pair, and names the line and both fields. Files written that way must drop one.
+    - b. The size is ignored, with a warning. Nothing stops, and the file keeps a line that does nothing.
+    - c. Leave it.
+32. **Auto layout values on a frame that has no auto layout**, such as `itemSpacing` with no `layoutMode`. FigCraft turns auto layout on when one is written, and some mixes never settle.
+    - a. The check refuses them, as it already refuses "fill" and "hug" there.
+    - b. FigCraft is not sent them. The file keeps a line that does nothing.
+    - c. Leave it.
+33. **A hand edit that makes the file's change impossible.** A person takes a frame off its grid; the file then adds a child with a cell. The hand edit is kept, and every run stops half-way with Figma's own error.
+    - a. The run sees it before it writes anything, and names the layer and `--overwrite-drift`. A small piece of work of its own.
+    - b. Leave it.
+34. **An instance that becomes another component keeps the old one's untouched text**: a Badge that becomes a Chip still says "Badge".
+    - a. Leave it, and say it in the guide.
+    - b. Write the new component's default wherever the old default still shows.
+    - c. Reset the instance and write the file's values again. It would also undo what a person set there.
+35. **In CSS, a token that points elsewhere and lands on the same value.** Dark changes `ink`, and changes what `line` points to, and `line` comes out equal. `line` is left out of dark's block, and then follows `ink` to the wrong value. It happens only with references written as variables and without chains.
+    - a. Write the token too, where what it pointed to changes. A few stylesheets gain a line.
+    - b. Write every token whose text differs. Simpler, and more output changes that was already right.
+    - c. Leave it, and say so in the reference.
 
 ## Closed on the way
 
