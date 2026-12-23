@@ -70,7 +70,7 @@ Each package has a guide for tasks, a reference for the API, specs for how it wo
 | `@toghen/ui` | [guide](https://codeberg.org/Toghen/ui/src/branch/main/guide.md) | None: it exposes documents, not an API | [specs](https://codeberg.org/Toghen/ui/src/branch/main/specs.md) | [decisions](https://codeberg.org/Toghen/ui/src/branch/main/decisions.md) | |
 | `toghen-skills` | [guide](https://codeberg.org/Toghen/skills/src/branch/main/guide.md) | None: it holds skills, not code | [specs](https://codeberg.org/Toghen/skills/src/branch/main/specs.md) | [decisions](https://codeberg.org/Toghen/skills/src/branch/main/decisions.md) | |
 
-Contributors and AI agents: the [constitution](./.specify/memory/constitution.md) says which of these bind you, and the invariants that keep Toghen general-purpose.
+Contributors: the [constitution](./.specify/memory/constitution.md) says which of these bind you, and the invariants that keep Toghen general-purpose.
 
 ## Build and test
 
@@ -85,7 +85,7 @@ pnpm check
 
 To work across packages on one machine, put the checkouts in one folder and copy house's `workspace/` files into it. That folder is not a repository: `pnpm install` there links lib, postcss, query, ui and figma to each other, and `pnpm build`, `pnpm typecheck` and `pnpm test` there run across all five.
 
-In a clone of figma, `pnpm build` writes the plugin into `dist/`. [Sync a repository into a Figma file](https://codeberg.org/Toghen/figma/src/branch/main/guide.md#from-the-repository-to-figma) walks through importing the plugin and the first sync. To see the plugin's screen in a browser, run `pnpm preview` there after the build. See [the preview page](https://codeberg.org/Toghen/figma/src/branch/main/ui.md#the-preview-page).
+In a clone of figma, `pnpm build` writes the plugin into `dist/`. The npm package `@toghen/figma` holds it already built. [Sync a repository into a Figma file](https://codeberg.org/Toghen/figma/src/branch/main/guide.md#from-the-repository-to-figma) walks through importing the plugin and the first sync. To see the plugin's screen in a browser, run `pnpm preview` there after the build. See [the preview page](https://codeberg.org/Toghen/figma/src/branch/main/ui.md#the-preview-page).
 
 A shell may resolve `node` to an old version and fail without a clear message. Put Node 24 first on your `PATH`, the version `.node-version` names.
 
