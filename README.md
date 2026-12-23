@@ -14,7 +14,7 @@ Toghen is a design-tokens toolkit. It reads one portable token source, written i
 |---|---|
 | [`@toghen/lib`](https://codeberg.org/Toghen/lib) | The core engine: tokens, groups, resolution, the Resolver, and queries across modifiers. Adapters translate its output and never redefine it. |
 | [`@toghen/postcss`](https://codeberg.org/Toghen/postcss) | Resolves tokens in stylesheets at build time, writes contexts as cascade layers, and writes each component as mixins. |
-| [`@toghen/figma`](https://codeberg.org/Toghen/figma) | Syncs tokens to Figma variables and styles, builds component sets from component files, and audits and exports them. The `toghen-figma` command runs a whole sync from a repository. |
+| [`@toghen/figma`](https://codeberg.org/Toghen/figma) | Syncs tokens to Figma variables and styles, builds component sets from component files, and audits and exports them. The `toghen-figma` command runs a whole sync from a repository, into Figma or into FigCraft. |
 | [`@toghen/query`](https://codeberg.org/Toghen/query) | A command line that asks the core a question and prints the answer, one command for each of the core's nine questions, each answer one call to one export. |
 | [`@toghen/ui`](https://codeberg.org/Toghen/ui) | The design system of the Figma plugin's screen, and Toghen's playground. |
 | [`toghen-skills`](https://codeberg.org/Toghen/skills) | A Claude Code plugin marketplace: skills for the pipeline from a repository to Figma and FigCraft, and for each app at a pinned version. No code. |
@@ -41,7 +41,7 @@ Here is a stylesheet, with the running example's document `ds` as its tokens:
 }
 ```
 
-The PostCSS plugin writes the `.button` rule like this:
+The plugin writes the mixins, and `@csstools/postcss-mixins`, which runs after it, expands them. The `.button` rule then begins like this:
 
 ```css
 .button {
@@ -51,13 +51,15 @@ The PostCSS plugin writes the `.button` rule like this:
     background-color: var(--_button-background-color, var(--button-background-color, #ffffff));
     color: var(--_button-color, var(--button-color, #1a1a1a));
     padding-block: var(--button-padding-block, 8px);
+    /* … */
+}
 ```
 
 [The tutorial](https://codeberg.org/Toghen/postcss/src/branch/main/tutorial.md) builds this from the tokens, one step at a time.
 
 ## Where the docs are
 
-Each package has a guide for tasks, a reference for the API, specs for how it works and why, and decisions for dated rulings and open questions. Read the component model first, then the guide of the package you use.
+Each package has a guide for tasks, a reference for the API, specs for how it works and why, and decisions for dated rulings and open questions. Read the component model first, then the guide of the package you use. gosfuig has one document, its [README](https://codeberg.org/Toghen/gosfuig/src/branch/main/README.md).
 
 | Package | Guide | Reference | Specs | Decisions | Also |
 |---|---|---|---|---|---|
@@ -79,7 +81,7 @@ pnpm install
 pnpm check
 ```
 
-`pnpm check` is the gate CI runs: Biome, the type check, the tests, the build and the purity check. house and skills hold no package; their gate is the purity check alone (`node shared/check-purity.mjs` in house, `node scripts/check-purity.mjs` in skills).
+`pnpm check` is the gate CI runs: Biome, the type check, the tests, the build and the purity check. In figma it ends with a check of the built plugin. house and skills hold no package; their gate is the purity check alone (`node shared/check-purity.mjs` in house, `node scripts/check-purity.mjs` in skills). gosfuig uses npm: run `npm ci`, then `npm run check`.
 
 To work across packages on one machine, put the checkouts in one folder and copy house's `workspace/` files into it. That folder is not a repository: `pnpm install` there links lib, postcss, query, ui and figma to each other, and `pnpm build`, `pnpm typecheck` and `pnpm test` there run across all five.
 
