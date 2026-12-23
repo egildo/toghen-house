@@ -68,7 +68,7 @@ Each package has a guide for tasks, a reference for the API, specs for how it wo
 | `@toghen/ui` | [guide](https://codeberg.org/Toghen/ui/src/branch/main/guide.md) | None: it exposes documents, not an API | [specs](https://codeberg.org/Toghen/ui/src/branch/main/specs.md) | [decisions](https://codeberg.org/Toghen/ui/src/branch/main/decisions.md) | |
 | `toghen-skills` | [guide](https://codeberg.org/Toghen/skills/src/branch/main/guide.md) | None: it holds skills, not code | [specs](https://codeberg.org/Toghen/skills/src/branch/main/specs.md) | [decisions](https://codeberg.org/Toghen/skills/src/branch/main/decisions.md) | |
 
-Contributors and AI agents: [CLAUDE.md](./CLAUDE.md) says which of these bind you, and the invariants that keep Toghen general-purpose.
+Contributors and AI agents: the [constitution](./.specify/memory/constitution.md) says which of these bind you, and the invariants that keep Toghen general-purpose.
 
 ## Build and test
 
