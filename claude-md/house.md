@@ -10,7 +10,7 @@ The rules are in the constitution, at `.specify/memory/constitution.md`, where h
 |---|---|
 | `.specify/memory/constitution.md` | The shared constitution: the shared principles, one section per package, and its governance |
 | `claude-md/` | The `CLAUDE.md` each repository carries, one file per repository |
-| `speckit-preset/` | The house preset for speckit: the spec, plan and tasks templates and the analyze command, in the house register |
+| `speckit-preset/` | The house preset for speckit: the spec, plan and tasks templates and the analyze and specify commands, in the house register |
 | `shared/biome.jsonc` | The Biome config every code package copies |
 | `shared/check-purity.mjs` | The purity check every repository copies, to `scripts/` (house runs it where it is) |
 | `shared/github/` | The GitHub workflows, copied to `.github/workflows/`: `check.yml` and `publish.yml` for the code packages, `check-house.yml` and `check-skills.yml` for house and skills |
@@ -40,7 +40,7 @@ node shared/check-purity.mjs
 At the end of a session, in this order. A step with nothing to do is skipped.
 
 1. **Work in flight.** Every checkout in the folder that holds them: what is uncommitted, and what is unpushed, by repository and branch. It is committed, stashed or left on the maintainer's word, and never discarded.
-2. **Cleanup.** The worktrees in the folder beside the checkouts, and the branches already merged into `main`, in the checkouts and in the frozen monorepo Toghen was split from. Delete them only on the maintainer's yes. The `local-history` branches stay: they are never pushed and never deleted.
+2. **Cleanup.** The worktrees in the folder beside the checkouts, and the branches already merged into `main`, in the checkouts. Delete them only on the maintainer's yes. The `local-history` branches stay: they are never pushed and never deleted.
 3. **Memory.** The auto-memory index and its files. Prune what is stale or only mattered to the session, and merge duplicates. Show the diff before writing.
 4. **The handoff.** The memory note `handoff`, replaced each time: where things are, what is settled, what is open, and the first move.
 5. **The report**, in five lines.
