@@ -24,7 +24,9 @@ const nothingChecked = (why) => {
   process.exit(0);
 };
 if (!existsSync(file)) nothingChecked(`no names file at ${file}`);
+// An accented letter has two encodings that look the same, so both sides are read in the composed one.
 const names = readFileSync(file, 'utf8')
+  .normalize('NFC')
   .split('\n')
   .map((line) => line.trim())
   .filter((line) => line && !line.startsWith('#'));
@@ -34,10 +36,10 @@ const pattern = new RegExp(names.map(escapeRegExp).join('|'), 'i');
 const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
 const hits = [];
 for (const path of tracked) {
-  if (pattern.test(path)) hits.push(path);
+  if (pattern.test(path.normalize('NFC'))) hits.push(path);
   let text;
   try {
-    text = readFileSync(path, 'utf8');
+    text = readFileSync(path, 'utf8').normalize('NFC');
   } catch {
     continue;
   }
