@@ -101,7 +101,7 @@ Open issues and pull requests on Codeberg, in the package's repository. The GitH
 
 On your machine the purity check ends with `nothing checked` and passes: it looks for names Toghen must never contain, and that list is private. CI has the list and fails on a hit, so keep every example and test synthetic, as the constitution asks.
 
-If you work with a coding agent, copy house's `claude-md/<name>.md` to the root of your clone as `CLAUDE.md`. It says what the package is, and lists its docs and commands. gosfuig has none.
+If you work with a coding agent, copy house's `claude-md/<name>.md` to the root of your clone as `CLAUDE.md`. It says what the package is, and lists its docs and commands. gosfuig has neither this file nor the purity check.
 
 ## License
 
