@@ -80,3 +80,5 @@ figma 0.3.0 was packed, installed in an empty project and run headless on FigCra
 **Not measured.** The workflow on GitHub, and npm's side of it.
 
 **The cost in contrast, after the review.** With white at 25 and a near-black at 950, the families that pass the contract are 1390 of 2000, against 1853 in 0.4.0. The tool reports each failure.
+
+What the build left to decide is in [plan-2026-12-24-questions.md](./plan-2026-12-24-questions.md).
