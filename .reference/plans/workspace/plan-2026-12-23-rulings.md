@@ -4,7 +4,7 @@
 
 ## Where this comes from
 
-The review of December 2026 left 34 findings that no written rule settles. The rulings still open from November were read again beside them, against the code as it is today, and the two lists became one of thirty. The review of the fixes and of the documents added eight.
+The review of December 2026 left 34 findings that no written rule settles. The rulings still open from November were read again beside them, against the code as it is today, and the two lists became one of thirty. The review of the fixes and of the documents added nine.
 
 ## The whole picture
 
@@ -154,7 +154,7 @@ In each list, *a* is the recommendation.
     - f. Two things stay as they are, and the docs say so: ui's `cursor` tokens, for which the standard has no type, and the lock written before the check with `--use`, since what it records is true either way.
     - g. The two project names the November review found go on the purity list, and in the mirrors' secret.
 
-### Eight that came from the review of the fixes and of the documents
+### Nine that came from the review of the fixes and of the documents
 
 31. **A component file that says two things about one size.** `width=200` beside "fill the parent"; "fill" on a layer placed by hand; a size outside its own minimum or maximum; a text that sizes itself and is also given a size. In FigCraft each of these is written again on every run, or reads as a hand edit.
     - a. The check refuses the pair, and names the line and both fields. Files written that way must drop one.
@@ -186,6 +186,9 @@ In each list, *a* is the recommendation.
 38. **In Figma and FigCraft, a value computed from a token that a context changes.** `bg.mixed` is `color-mix(in srgb, {bg.base} 80%, black)`, and dark changes `bg.base`. A plain reference becomes an alias and follows the mode. A computed value cannot be an alias, so the variable holds one number, the default's, and is wrong in dark. The CSS is right. Since figma 0.2.1 the plan warns of it.
     - a. Put the variable in the modifier's collection, with a value for each mode, when one modifier changes what it is computed from. Right in every mode with nothing written by hand. In a file already built the variable moves collection, which is a breaking step, once. Two modifiers at once keep the warning.
     - b. Leave the warning. The person writes the computed token again in dark's file. Nothing moves.
+39. **In FigCraft, an opacity set by hand beside a colour that a variable gives.** Your ruling 8a of October says that such a paint is compared by its variable only, in both targets, so the hand change is not seen. figma 0.2.1 already departs from it in FigCraft: to repair the translucent colours that older versions painted too faint, it reads that opacity, and so it also keeps and names one set by hand. This was built before it was asked. In Figma 8a stands as it was.
+    - a. Keep it, and record 8a as narrowed to Figma. A hand change is told, as everywhere else, and `--overwrite-drift` takes it back.
+    - b. Back to 8a: the run still repairs the old faint colours, and says nothing of a hand change. One rule for both targets, and a hand change stays unseen.
 
 ## Closed on the way
 
