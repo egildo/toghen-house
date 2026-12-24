@@ -4,7 +4,7 @@
 
 ## Where this comes from
 
-The review of December 2026 left 34 findings that no written rule settles. The rulings still open from November were read again beside them, against the code as it is today, and the two lists became one of thirty. The review of the fixes and of the documents added six.
+The review of December 2026 left 34 findings that no written rule settles. The rulings still open from November were read again beside them, against the code as it is today, and the two lists became one of thirty. The review of the fixes and of the documents added seven.
 
 ## The whole picture
 
@@ -154,7 +154,7 @@ In each list, *a* is the recommendation.
     - f. Two things stay as they are, and the docs say so: ui's `cursor` tokens, for which the standard has no type, and the lock written before the check with `--use`, since what it records is true either way.
     - g. The two project names the November review found go on the purity list, and in the mirrors' secret.
 
-### Six that came from the review of the fixes and of the documents
+### Seven that came from the review of the fixes and of the documents
 
 31. **A component file that says two things about one size.** `width=200` beside "fill the parent"; "fill" on a layer placed by hand; a size outside its own minimum or maximum; a text that sizes itself and is also given a size. In FigCraft each of these is written again on every run, or reads as a hand edit.
     - a. The check refuses the pair, and names the line and both fields. Files written that way must drop one.
@@ -179,6 +179,10 @@ In each list, *a* is the recommendation.
     - a. A style gets its name back too, with a line that says so. One rule for both. A name chosen by hand is lost, as it is for a variable.
     - b. The name stays, and component files find the style by Toghen's stamp instead of its name. Nothing chosen by hand is lost, and the file and Figma use two names for one thing.
     - c. Leave it, and say it in the guide, as today.
+37. **In CSS, a token that one modifier changes and a second gives back as it was.** Dark makes `t` red, compact sets it to its default again. Where both apply it should have its default, and it stays red, with no warning, because compact's block leaves out a value equal to the default. With `bind: 'chain'` it is right.
+    - a. Warn, and name `bind: 'chain'`, as the plugin already does for a member and for a text style. A build under `'throw'` can then fail.
+    - b. Write the value in the second block too. Right on one element, and wrong again where the blocks are nested the other way.
+    - c. Leave it, and say so in the reference.
 
 ## Closed on the way
 
