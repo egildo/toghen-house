@@ -4,7 +4,7 @@ An adapter: tokens become Figma Variables and Styles, one collection per modifie
 
 - convention-driven binding, audit and export;
 - component files (`.component.kdl`, on kdlet), which build and reconcile component sets;
-- the `toghen-figma` command line, which syncs a repository into an open file through the plugin.
+- the `toghen-figma` command line, which syncs a repository into an open Figma file through the plugin, or into FigCraft.
 
 Toghen is a design-tokens toolkit split into one repository per package. What the repositories share lives in house.
 

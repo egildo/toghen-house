@@ -15,6 +15,7 @@ The rules are in the constitution, at `.specify/memory/constitution.md`: the sha
 | `specs.md` | Why it is built this way: architecture, contracts, decisions, open questions |
 | `decisions.md` | The archive: dated rulings, what was considered and rejected, what the build found, superseded sections, open questions |
 | `model.md` | The component model, the running example and the glossary |
+| `core-review.md` | A review of the core, dated 21 October 2026 and kept as a record |
 
 ## Commands
 
