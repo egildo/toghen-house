@@ -1,6 +1,6 @@
 # Plan: the rulings of 23 December 2026
 
-**Status**: Waiting for Egildo's answers.
+**Status**: Answered on 24 December 2026. The work is being planned.
 
 ## Where this comes from
 
@@ -196,3 +196,9 @@ In each list, *a* is the recommendation.
 - **Whether `CLAUDE.md` is tracked**: no repository tracks it any more, and gosfuig's commit is pushed.
 
 ## Answers
+
+Egildo, 24 December 2026, in his words: "1a, 2a, 3c, 4a, 5a, 6a, 7a, 8a, 9a, 10a, 11a, 12a, 13a 14a 15a 16a 17a 18a 19a 20b 21a 22a 23a 24a 25a 26b 27c 28a 29a", "30 yes", "31a 32a 33a 34b 35a 36a 37a 38a 39a".
+
+So *a* everywhere, but for **3c**, **20b**, **26b**, **27c** and **34b**. Of 30, all seven.
+
+Built and released the same day: [plan-2026-12-24-rulings-built.md](./plan-2026-12-24-rulings-built.md). Of 29, the workflow is written and waits for npm.
