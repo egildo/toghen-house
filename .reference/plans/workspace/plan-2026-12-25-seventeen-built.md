@@ -72,3 +72,14 @@ Each unit had a coder and a fresh reviewer. A last reader then linked all the pa
 9. **gosfuig's issues on GitHub** are open, though its page now sends people to Codeberg. The other mirrors have them off.
     - a. Switch them off.
     - b. Leave them on.
+
+## Answers to the nine
+
+Given one by one on 25 December 2026: 1a, 2a, 3a, 4a, 5a, 6a, 7a, 8a, and for 9 "fix gosfuig", taken as 9a.
+
+- **To build:** 1, 2, 3, 4, 5 and 7.
+- **Nothing to build:** 6 and 8 keep what is there.
+- **Done:** 9. Issues and the wiki, which had no page, are off on gosfuig's GitHub page, as on the other mirrors.
+- **With 1a:** a `components` run without `--resolver` has no document to record, so it refuses to delete a set whose stamp names one.
+- **With 4a:** where the minimum and the maximum are both tokens, nothing changes: the file settles.
+- **With 5a:** this is the next step that figma's `decisions.md` foresaw, for when a pinned mode makes a written value wrong.
