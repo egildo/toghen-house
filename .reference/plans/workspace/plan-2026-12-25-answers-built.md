@@ -83,3 +83,5 @@ Measured on the package itself: figma 0.3.1 was packed, installed in an empty pr
 - **pnpm 11 ends the install of figma with an error**, though the package works. The guide says what to write.
 - **A renamed component leaves its old set in the file**, and only `--prune` says so. The skill says it now; a note in a plain run is the owner's to decide.
 - **Left, in postcss:** a token with no value in a context of the modifier that writes it can show a wrong value with no warning, as in 0.4.0. `check()` lists it.
+
+What the round left to decide is in [plan-2026-12-25-questions.md](./plan-2026-12-25-questions.md).
