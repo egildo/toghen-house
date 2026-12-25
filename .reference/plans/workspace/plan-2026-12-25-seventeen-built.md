@@ -1,13 +1,22 @@
 # The seventeen answers, built
 
-The questions and the answers are in [plan-2026-12-25-questions.md](./plan-2026-12-25-questions.md). Each package's `decisions.md` has the detail. Built on 25 December 2026, on the branch `answers-2026-12-25` of each repository. Not released when this was written.
+The questions and the answers are in [plan-2026-12-25-questions.md](./plan-2026-12-25-questions.md). Each package's `decisions.md` has the detail. Built and released on 25 December 2026. Shown what was built, that answer 2 contradicts an older ruling, and the texts for the forge pages, Egildo said: "Yes do everything".
+
+## Released
+
+| Package | Version | Before |
+|---|---|---|
+| `@toghen/lib`, `@toghen/postcss`, `@toghen/query` | 0.4.2 | 0.4.1 |
+| `@toghen/ui`, `@toghen/figma` | 0.3.2 | 0.3.1 |
+| `gosfuig` | 0.5.2 | 0.5.1 |
+| the skills plugin | 0.3.2 | 0.3.1 |
 
 ## What each answer became
 
 | Answer | Where | What it does now |
 |---|---|---|
 | 1 | figma | A dry run exits 1 on a breaking step, or on a file the real run would refuse. With `--allow-breaking`, breaking steps pass; a refused file does not |
-| 2 | figma | **Not built.** It contradicts the ruling of 27 October 2026; see below |
+| 2 | figma | Every run gives one note for the sets and artboards that no file of the run declares, ten names at most. It replaces the ruling of 27 October 2026, that a run on one file says nothing of the others |
 | 3 | figma | A sync stops where an enabled library already has its variables, and says the three ways out |
 | 4, 5, 6 | postcss | Three new warnings, none of which stops a build. The one for a lost mixin comes only where an `@apply` in the stylesheet names the group |
 | 7 | query | `check` ends with a `not-looked-at` line under the default build, with two or more modifiers |
@@ -16,7 +25,7 @@ The questions and the answers are in [plan-2026-12-25-questions.md](./plan-2026-
 | 10 | ui | A disabled chip or row answers no click, by mouse, by key or from a script |
 | 11 | lib | *chain*, *link* and *hole* are in the glossary; the other two are plain words |
 | 12 | gosfuig | README of about 650 words, with `guide.md`, `reference.md`, `specs.md` and `decisions.md` beside it. No text was lost, checked by script |
-| 13 | forge pages | Texts shown to Egildo, not set |
+| 13 | forge pages | Set: the organisation's description and website, house's description, and gosfuig's on GitHub |
 | 14, 15, 16 | gosfuig, lib, postcss | Recorded as ruled |
 | 17 | lib, postcss, figma | All done. figma's `check` finds the faults that the tokens alone show |
 
@@ -30,16 +39,15 @@ The questions and the answers are in [plan-2026-12-25-questions.md](./plan-2026-
 
 ## How it was checked
 
-Each unit had a coder and a fresh reviewer. A last reader then linked all the packages together: lib 844 tests, postcss 615, query 73, ui 55, figma 2236, gosfuig 388, no failure. 1,000 random documents gave one answer across the packages, apart from known limits. A packed figma ran headless on FigCraft 0.20.0 and 0.21.0, and changed nothing in a file built by 0.3.1.
+Each unit had a coder and a fresh reviewer. A last reader then linked all the packages together: lib 844 tests, postcss 615, query 73, ui 55, figma 2241, gosfuig 388, no failure. 1,000 random documents gave one answer across the packages, apart from known limits. A packed figma ran headless on FigCraft 0.20.0 and 0.21.0, and changed nothing in a file built by 0.3.1.
 
 **Not measured:** Figma itself, the running FigCraft app, Firefox and Safari.
 
 ## Left to decide
 
-1. **figma, the note for left-over sets (2a).** The ruling of 27 October says that a run on one file does not name the sets outside it. In a file with 58 sets, a run on one would name the other 57.
-    - a. The note in every run, ten names at most, saying that it matters only if these files are the whole system.
-    - b. Only in `sync`.
-    - c. Keep the ruling of October.
+1. **figma, two token documents in one file.** A set's stamp does not say which document it was built from. So `--prune --allow-breaking` on one document removes the other's sets, and the new note names them. Older than this round; the guide and the skills warn of it.
+    - a. Record the document in the stamp, and leave another document's sets alone. A set without the record is treated as today until its next build.
+    - b. Leave it, with the warning.
 2. **postcss, a false alarm on a font family** with no value by default. It stops a build under `'throw'`, though the value is right. Older than this round; a trial repair worked.
     - a. Repair it.
     - b. Leave it.
@@ -61,3 +69,6 @@ Each unit had a coder and a fresh reviewer. A last reader then linked all the pa
 8. **lib, the public name `fallThrough`** keeps a word that is now no term.
     - a. Keep it: renaming breaks users for a word.
     - b. Rename it.
+9. **gosfuig's issues on GitHub** are open, though its page now sends people to Codeberg. The other mirrors have them off.
+    - a. Switch them off.
+    - b. Leave them on.
