@@ -4,9 +4,15 @@ Toghen is a design-tokens toolkit. It reads one portable token source, written i
 
 ## The model
 
-> A component is a group, it supports its subgroups, a part re-points the group; worlds are everything above it.
+A component, such as a button, is a group of tokens. A part is a state or a variant of it, such as hover, that changes some of them. A modifier, such as theme, is chosen for a whole page or area. [The component model](https://codeberg.org/Toghen/lib/src/branch/main/model.md) says what each word means, who sets each choice, and how a choice reaches CSS and Figma.
 
-[The component model](https://codeberg.org/Toghen/lib/src/branch/main/model.md) says what each word means, who sets each choice, and how a choice reaches CSS and Figma.
+## Start here
+
+- **A first stylesheet.** [The tutorial](https://codeberg.org/Toghen/postcss/src/branch/main/tutorial.md) builds a button, one step at a time, with the packages from npm.
+- **A first Figma file.** [From the repository to Figma](https://codeberg.org/Toghen/figma/src/branch/main/guide.md#from-the-repository-to-figma) goes from a checkout to a synced file. Do the tutorial first, so that you have tokens to sync.
+- **No colours yet.** [gosfuig](https://codeberg.org/Toghen/gosfuig/src/branch/main/README.md) makes a palette and writes it as a token file, which `@toghen/lib` loads.
+
+The `@toghen` packages ask for Node 24 and are ES modules only.
 
 ## Packages
 
@@ -14,8 +20,8 @@ Toghen is a design-tokens toolkit. It reads one portable token source, written i
 |---|---|
 | [`@toghen/lib`](https://codeberg.org/Toghen/lib) | The core engine: tokens, groups, resolution, the Resolver, and queries across modifiers. Adapters translate its output and never redefine it. |
 | [`@toghen/postcss`](https://codeberg.org/Toghen/postcss) | Resolves tokens in stylesheets at build time, writes contexts as cascade layers, and writes each component as mixins. |
-| [`@toghen/figma`](https://codeberg.org/Toghen/figma) | Syncs tokens to Figma variables and styles, builds component sets from component files, and audits and exports them. The `toghen-figma` command runs a whole sync from a repository, into Figma or into FigCraft. |
-| [`@toghen/query`](https://codeberg.org/Toghen/query) | A command line that asks the core a question and prints the answer, one command for each of the core's nine questions, each answer one call to one export. |
+| [`@toghen/figma`](https://codeberg.org/Toghen/figma) | Syncs tokens to Figma variables and styles, and builds component sets from component files. It also audits a file's layers against naming conventions, and exports one mode of the tokens as a token file. The `toghen-figma` command runs a whole sync from a repository, into Figma or into FigCraft. |
+| [`@toghen/query`](https://codeberg.org/Toghen/query) | A command line that asks the core a question and prints the answer, one command for each of the core's nine questions. |
 | [`@toghen/ui`](https://codeberg.org/Toghen/ui) | The design system of the Figma plugin's screen, and Toghen's playground. |
 | [`toghen-skills`](https://codeberg.org/Toghen/skills) | A Claude Code plugin marketplace: skills for the pipeline from a repository to Figma and FigCraft, and for each app at a pinned version. No code. |
 | [`gosfuig`](https://codeberg.org/Toghen/gosfuig) | A perceptual (OKLCH) palette generator, with contrast checks and W3C design-token export. |
@@ -41,7 +47,7 @@ Here is a stylesheet, with the running example's document `ds` as its tokens:
 }
 ```
 
-The plugin writes the mixins, and `@csstools/postcss-mixins`, which runs after it, expands them. The `.button` rule then begins like this:
+The PostCSS plugin writes the mixins, and `@csstools/postcss-mixins`, which runs after it, expands them. The `.button` rule then begins like this:
 
 ```css
 .button {
@@ -59,7 +65,7 @@ The plugin writes the mixins, and `@csstools/postcss-mixins`, which runs after i
 
 ## Where the docs are
 
-Each package has a guide for tasks, a reference for the API, specs for how it works and why, and decisions for dated rulings and open questions. Read the component model first, then the guide of the package you use. gosfuig has one document, its [README](https://codeberg.org/Toghen/gosfuig/src/branch/main/README.md).
+Each package has a guide for tasks, specs for how it works and why, and decisions for dated rulings and open questions. lib, postcss and figma, which have an API, also have a reference. The component model explains the words: read it when one is unclear, or before you write tokens of your own. gosfuig has one document, its [README](https://codeberg.org/Toghen/gosfuig/src/branch/main/README.md).
 
 | Package | Guide | Reference | Specs | Decisions | Also |
 |---|---|---|---|---|---|
@@ -85,9 +91,17 @@ pnpm check
 
 To work across packages on one machine, put the checkouts in one folder and copy house's `workspace/` files into it. That folder is not a repository: `pnpm install` there links lib, postcss, query, ui and figma to each other, and `pnpm build`, `pnpm typecheck` and `pnpm test` there run across all five.
 
-In a clone of figma, `pnpm build` writes the plugin into `dist/`. The npm package `@toghen/figma` holds it already built. [Sync a repository into a Figma file](https://codeberg.org/Toghen/figma/src/branch/main/guide.md#from-the-repository-to-figma) walks through importing the plugin and the first sync. To see the plugin's screen in a browser, run `pnpm preview` there after the build. See [the preview page](https://codeberg.org/Toghen/figma/src/branch/main/ui.md#the-preview-page).
+In a clone of figma, `pnpm build` writes the Figma plugin into `dist/`. The npm package `@toghen/figma` holds it already built. [Sync a repository into a Figma file](https://codeberg.org/Toghen/figma/src/branch/main/guide.md#from-the-repository-to-figma) walks through importing the plugin and the first sync. To see the plugin's screen in a browser, run `pnpm preview` there after the build. See [the preview page](https://codeberg.org/Toghen/figma/src/branch/main/ui.md#the-preview-page).
 
 A shell may resolve `node` to an old version and fail without a clear message. Put Node 24 first on your `PATH`, the version `.node-version` names.
+
+## Send a change
+
+Open issues and pull requests on Codeberg, in the package's repository. The GitHub repositories are mirrors, and CI runs there after a maintainer pushes, so run the gate yourself before you send a change.
+
+On your machine the purity check ends with `nothing checked` and passes: it looks for names Toghen must never contain, and that list is private. CI has the list and fails on a hit, so keep every example and test synthetic, as the constitution asks.
+
+If you work with a coding agent, copy house's `claude-md/<name>.md` to the root of your clone as `CLAUDE.md`. It says what the package is, and lists its docs and commands. gosfuig has neither this file nor the purity check.
 
 ## License
 
