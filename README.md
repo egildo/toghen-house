@@ -65,7 +65,7 @@ The PostCSS plugin writes the mixins, and `@csstools/postcss-mixins`, which runs
 
 ## Where the docs are
 
-Each package has a guide for tasks, specs for how it works and why, and decisions for dated rulings and open questions. lib, postcss and figma, which have an API, also have a reference. The component model explains the words: read it when one is unclear, or before you write tokens of your own. gosfuig has one document, its [README](https://codeberg.org/Toghen/gosfuig/src/branch/main/README.md).
+Each package has a guide for tasks, specs for how it works and why, and decisions for dated rulings and open questions. lib, postcss, figma and gosfuig, which have an API, also have a reference. The component model explains the words: read it when one is unclear, or before you write tokens of your own.
 
 | Package | Guide | Reference | Specs | Decisions | Also |
 |---|---|---|---|---|---|
@@ -75,6 +75,7 @@ Each package has a guide for tasks, specs for how it works and why, and decision
 | `@toghen/query` | [guide](https://codeberg.org/Toghen/query/src/branch/main/guide.md) | None: it exposes transcripts, not an API | [specs](https://codeberg.org/Toghen/query/src/branch/main/specs.md) | [decisions](https://codeberg.org/Toghen/query/src/branch/main/decisions.md) | [sessions](https://codeberg.org/Toghen/query/src/branch/main/sessions/) |
 | `@toghen/ui` | [guide](https://codeberg.org/Toghen/ui/src/branch/main/guide.md) | None: it exposes documents, not an API | [specs](https://codeberg.org/Toghen/ui/src/branch/main/specs.md) | [decisions](https://codeberg.org/Toghen/ui/src/branch/main/decisions.md) | |
 | `toghen-skills` | [guide](https://codeberg.org/Toghen/skills/src/branch/main/guide.md) | None: it holds skills, not code | [specs](https://codeberg.org/Toghen/skills/src/branch/main/specs.md) | [decisions](https://codeberg.org/Toghen/skills/src/branch/main/decisions.md) | |
+| `gosfuig` | [guide](https://codeberg.org/Toghen/gosfuig/src/branch/main/guide.md) | [reference](https://codeberg.org/Toghen/gosfuig/src/branch/main/reference.md) | [specs](https://codeberg.org/Toghen/gosfuig/src/branch/main/specs.md) | [decisions](https://codeberg.org/Toghen/gosfuig/src/branch/main/decisions.md) | |
 
 Contributors: the [constitution](./.specify/memory/constitution.md) says which of these bind you, and the invariants that keep Toghen general-purpose.
 
