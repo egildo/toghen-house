@@ -72,3 +72,5 @@ Raised by the coders and the reviewers on 24 December 2026. None blocks anything
 Egildo, 24 December 2026, in his words: "all recommendations taken".
 
 So *a* for all eighteen. 1, 2, 9, 10, 11 and 17 confirm what the released code does. 18 goes in together with ruling 29a, once npm trusts the environment `npm`.
+
+Built and released: [plan-2026-12-25-answers-built.md](./plan-2026-12-25-answers-built.md).
