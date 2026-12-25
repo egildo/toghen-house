@@ -30,10 +30,3 @@ pnpm test
 pnpm build
 pnpm check   # the gate CI runs: Biome, then the three above, then the purity and leak checks
 ```
-
-## Future developments
-
-Ideas deliberately kept out of the specs until someone needs them. Each names the need that would bring it in.
-
-- **Editor support for component files.** A KDL schema or a language server, so an author of a `.component.kdl` file sees hover text and errors in the editor rather than from a command. Wanted once authors other than the maintainers write component files. See `specs.md`, *Components from files*.
-- **A check that a component file still matches its code.** Nothing keeps a component file true to the code it mirrors; a person does. A check comparing a built component set with the code would catch drift. Wanted when a consumer reports a component file that fell behind its code.
