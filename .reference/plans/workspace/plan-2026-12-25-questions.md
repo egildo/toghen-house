@@ -69,3 +69,7 @@ Raised by the coders, the writers and the readers on 24 and 25 December 2026. No
 17. Font names of two rare shapes that lose their quotes; `.blueprint.kdl` read as a component file; an unknown type name in a conventions file, which matches nothing; faults of a component file that the tokens alone show, found only by a run; a needless chain warning under `'resolve'`; two operation names and one export that nothing uses; an error of lib that does not name the mode.
     - a. Do them all in the next round.
     - b. Leave them written down.
+
+## Answers
+
+Given on 25 December 2026: "all recommendations, go". So 1a, 2a, 3a, 4a, 5a, 6a, 7a, 8a, 9a, 10a, 11a, 12a, 13a, 14a, 15a, 16a and 17a. For 13 the texts are shown first, as the option says.
