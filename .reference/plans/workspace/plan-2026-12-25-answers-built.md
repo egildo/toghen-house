@@ -74,3 +74,12 @@ Also in gosfuig: the command leaves by its exit code instead of `process.exit`, 
 ## Not measured
 
 Everything in Figma itself, the running FigCraft app, Firefox and Safari. A value that only three contexts change together is still written to Figma with no warning.
+
+Measured on the package itself: figma 0.3.1 was packed, installed in an empty project with lib 0.4.1 from npm, and run headless on FigCraft 0.21.0 and 0.20.0. A second run into a new file plans nothing, and neither does a first run into a file built by 0.3.0; the same held for a file built by 0.2.1, with the code of the release under its old number.
+
+## What the last readers found
+
+- **query needs lib 0.4.1:** with 0.4.0, which its old range let in, `check` crashed. The range moved with the release. The published 0.4.0 of postcss and 0.3.0 of figma work with lib 0.4.1: on 2,000 random documents postcss wrote the same CSS.
+- **pnpm 11 ends the install of figma with an error**, though the package works. The guide says what to write.
+- **A renamed component leaves its old set in the file**, and only `--prune` says so. The skill says it now; a note in a plain run is the owner's to decide.
+- **Left, in postcss:** a token with no value in a context of the modifier that writes it can show a wrong value with no warning, as in 0.4.0. `check()` lists it.
