@@ -72,3 +72,47 @@ Each unit had a coder and a fresh reviewer. A last reader then linked all the pa
 9. **gosfuig's issues on GitHub** are open, though its page now sends people to Codeberg. The other mirrors have them off.
     - a. Switch them off.
     - b. Leave them on.
+
+## Answers to the nine
+
+Given one by one on 25 December 2026: 1a, 2a, 3a, 4a, 5a, 6a, 7a, 8a, and for 9 "fix gosfuig", taken as 9a.
+
+- **To build:** 1, 2, 3, 4, 5 and 7.
+- **Nothing to build:** 6 and 8 keep what is there.
+- **Done:** 9. Issues and the wiki, which had no page, are off on gosfuig's GitHub page, as on the other mirrors.
+- **With 1a:** a `components` run without `--resolver` has no document to record, so it refuses to delete a set whose stamp names one.
+- **With 4a:** where the minimum and the maximum are both tokens, nothing changes: the file settles.
+- **With 5a:** this is the next step that figma's `decisions.md` foresaw, for when a pinned mode makes a written value wrong.
+
+## Six more, found while building the nine
+
+The agents that built and checked the repairs left six questions. Each was given with a recommendation, and all six were answered *a* on 26 December 2026.
+
+1. **figma, `components --prune` without `--resolver`.** It leaves the sets that record a document alone, names them in a warning, and exits 0. Nothing to build: it is what 1a does.
+2. **figma, a set two documents both declare.** A build that takes a set another document built says so in a warning, as a sync does for variables (16a). Nothing else changes.
+3. **figma, two systems that take one name from their folder.** A real removal (`--prune --allow-breaking`) with loose token files and no `--name` stops before it writes, and the message gives the name in use now. Dry runs and ordinary runs are as before. It does not reach resolver documents, which ignore `--name`, nor two systems given one name on purpose.
+4. **postcss, two silent cases beside 3a.** Where the modifier that points the token leaves the member at its default, and where no modifier points it but two change the composite: warn, and never more than a warning.
+5. **postcss, a member wrong under one modifier alone.** Repair it: the modifier's block writes a member whose reference has moved, though its value is the same, as 35a does for a whole token. Where no line is right beside another modifier, a warning.
+6. **figma, values written in place inside a pinned mode.** They take the value of the modes the layer stands in, and the message names them. This is the rest of the next step in the entry *Built: the field writer* of figma's `decisions.md`. Sets already built must be corrected too.
+
+### Built, 26 December 2026
+
+Answers 2 to 6 were built and checked on `nine-answers`. The gates, linked together: lib 845 tests, postcss 640, query 73, ui 55, figma 2,280, no failure. Not measured: Figma itself, the running FigCraft app, a browser.
+
+Left open by the builders and checkers:
+
+1. **postcss, nested elements.** *Answered on 26 December 2026: accepted, and the release notes say so.* The line that repairs a border in dark can replace a right value inherited from an outer element in compact. In 1,200 random stylesheets 178 such values became right and 18 wrong, 15 of them unsaid.
+2. **postcss, dark alone against dark with an earlier compact.** Where one line cannot be right for both, the CSS stays as it was and a warning says so. Keep it?
+3. **postcss, the older two-modifier messages.** Should they give the new way out for members too?
+4. **postcss, two messages for one property.** May "is wrong in context" name a property an older message names?
+5. **figma, the note about `--name`.** A dry run prints it without `--allow-breaking` too. Keep it?
+6. **figma, the Build pane** gives no warning when it takes another document's set.
+7. **figma, the Apply pane** still writes values at the defaults.
+8. **figma, an alpha the tokens change later** does not reach a layer in no pinned mode. Recording every alpha in the stamp would let it.
+9. **figma, a pin the file drops** stays on the layer: bound fields follow it, written values go back to the defaults.
+10. **figma, `check` reads the defaults only,** so a value refused in a pinned mode stops the sync midway.
+11. **figma, older than this round:** in FigCraft, content in a slot of an instance that sits in another instance's slot is not kept, and every run creates it again.
+
+### Released, 26 December 2026
+
+lib and postcss 0.4.3, figma 0.3.3 and the skills plugin 0.3.3 hold the nine answers and the six. What changes for a user is in [the release notes](release-notes-2026-12-26.md). query and ui did not change. The packed figma was run headless on FigCraft 0.20.0 and 0.21.0: a file built by 0.3.2 is corrected in one step, and the next run changes nothing. The open points above, 2 to 11, wait.
