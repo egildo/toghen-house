@@ -21,7 +21,7 @@
 9. No one who needs it is on record. That is the one real reason to wait.
 10. Recommended: a second entry in `@toghen/postcss`, not a new package. First a recipe in the guide, then the entry.
 
-**How to read the evidence.** *Measured* means run for this plan. *Read* means seen in a tool's own source, docs or tracker, on 25 December 2026. *Assumed* means neither. The experiments are in `/Volumes/dev/Codeberg/Toghen-worktrees/lightningcss-scratch/`, on Node 24.7, with Lightning CSS 1.33.0, Vite 8.4.6, Rspack 2.3.7, Bun 1.4.5, PostCSS 8.5.35 and `@csstools/postcss-mixins` 1.2.0. They used the built `@toghen/postcss` of `main`, 0.4.2.
+**How to read the evidence.** *Measured* means run for this plan. *Read* means seen in a tool's own source, docs or tracker, on 25 December 2026. *Assumed* means neither. The experiments were in a scratch folder, removed after the release of 26 December 2026; the trial of the wrapper is at the end of this file. They ran on Node 24.7, with Lightning CSS 1.33.0, Vite 8.4.6, Rspack 2.3.7, Bun 1.4.5, PostCSS 8.5.35 and `@csstools/postcss-mixins` 1.2.0. They used the built `@toghen/postcss` of `main`, 0.4.2.
 
 ---
 
@@ -279,3 +279,30 @@ Given on 25 December 2026, to the first question: "only the recipe for now". So 
 - **To do:** the recipe in `@toghen/postcss`'s guide. No entry, no package, no plugin.
 - **The wait of 23 November stands** for the rest.
 - **Questions 2 and 3** were for the entry, and were not asked. The recipe keeps `light-dark()` as written, as the guide already advises.
+
+## The trial of the wrapper, whole
+
+`wrap.mjs`, as it ran. `sys.mjs` beside it only built the sample system and gave `toghen`, the plugin with that system.
+
+```js
+// the candidate: Toghen as text first, Lightning CSS after
+import postcss from 'postcss'; import mixins from '@csstools/postcss-mixins';
+import { transform as lc, bundleAsync as lcBundle, Features } from 'lightningcss';
+import { readFile } from 'node:fs/promises'; import { dirname, resolve } from 'node:path';
+import { toghen } from './sys.mjs';
+export async function compile(css, { from, map = false, ...options }) {
+  const r = await postcss([toghen(options), mixins()]).process(css, { from, map: map && { inline: false, annotation: false } });
+  return { css: r.css, map: r.map?.toString(), warnings: r.warnings().map(w => ({ message: w.text, loc: { filename: from, line: w.line, column: w.column } })) };
+}
+const base = o => ({ ...o, exclude: (o.exclude ?? 0) | Features.LightDark });
+export async function transform({ toghen: t, ...o }) {
+  const c = await compile(String(o.code), { from: o.filename, map: o.sourceMap, ...t });
+  const r = lc({ ...base(o), code: Buffer.from(c.css), inputSourceMap: c.map });
+  return { ...r, warnings: [...c.warnings, ...r.warnings] };
+}
+export async function bundle({ toghen: t, ...o }) {
+  const warnings = [];
+  const r = await lcBundle({ ...base(o), resolver: { resolve: (s, from) => resolve(dirname(from), s), async read(f) { const c = await compile(await readFile(f, 'utf8'), { from: f, ...t }); warnings.push(...c.warnings); return c.css; } } });
+  return { ...r, warnings: [...warnings, ...r.warnings] };
+}
+```
