@@ -115,4 +115,4 @@ Left open by the builders and checkers:
 
 ### Released, 26 December 2026
 
-lib and postcss 0.4.3, figma 0.3.3 and the skills plugin 0.3.3 hold the nine answers and the six. query and ui did not change. The packed figma was run headless on FigCraft 0.20.0 and 0.21.0: a file built by 0.3.2 is corrected in one step, and the next run changes nothing. The open points above, 2 to 11, wait.
+lib and postcss 0.4.3, figma 0.3.3 and the skills plugin 0.3.3 hold the nine answers and the six. What changes for a user is in [the release notes](release-notes-2026-12-26.md). query and ui did not change. The packed figma was run headless on FigCraft 0.20.0 and 0.21.0: a file built by 0.3.2 is corrected in one step, and the next run changes nothing. The open points above, 2 to 11, wait.
