@@ -83,3 +83,14 @@ Given one by one on 25 December 2026: 1a, 2a, 3a, 4a, 5a, 6a, 7a, 8a, and for 9 
 - **With 1a:** a `components` run without `--resolver` has no document to record, so it refuses to delete a set whose stamp names one.
 - **With 4a:** where the minimum and the maximum are both tokens, nothing changes: the file settles.
 - **With 5a:** this is the next step that figma's `decisions.md` foresaw, for when a pinned mode makes a written value wrong.
+
+## Six more, found while building the nine
+
+The agents that built and checked the repairs left six questions. Each was given with a recommendation, and all six were answered *a* on 26 December 2026.
+
+1. **figma, `components --prune` without `--resolver`.** It leaves the sets that record a document alone, names them in a warning, and exits 0. Nothing to build: it is what 1a does.
+2. **figma, a set two documents both declare.** A build that takes a set another document built says so in a warning, as a sync does for variables (16a). Nothing else changes.
+3. **figma, two systems that take one name from their folder.** A real removal (`--prune --allow-breaking`) with loose token files and no `--name` stops before it writes, and the message gives the name in use now. Dry runs and ordinary runs are as before. It does not reach resolver documents, which ignore `--name`, nor two systems given one name on purpose.
+4. **postcss, two silent cases beside 3a.** Where the modifier that points the token leaves the member at its default, and where no modifier points it but two change the composite: warn, and never more than a warning.
+5. **postcss, a member wrong under one modifier alone.** Repair it: the modifier's block writes a member whose reference has moved, though its value is the same, as 35a does for a whole token. Where no line is right beside another modifier, a warning.
+6. **figma, values written in place inside a pinned mode.** They take the value of the modes the layer stands in, and the message names them. This is the rest of the next step in the entry *Built: the field writer* of figma's `decisions.md`. Sets already built must be corrected too.
