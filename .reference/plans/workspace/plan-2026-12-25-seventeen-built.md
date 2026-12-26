@@ -97,7 +97,7 @@ The agents that built and checked the repairs left six questions. Each was given
 
 ### Built, 26 December 2026
 
-Answers 2 to 6 are built and checked on `nine-answers`, not merged or released. The gates, linked together: lib 845 tests, postcss 640, query 73, ui 55, figma 2,280, no failure. Not measured: Figma itself, the running FigCraft app, a browser.
+Answers 2 to 6 were built and checked on `nine-answers`. The gates, linked together: lib 845 tests, postcss 640, query 73, ui 55, figma 2,280, no failure. Not measured: Figma itself, the running FigCraft app, a browser.
 
 Left open by the builders and checkers:
 
@@ -112,3 +112,7 @@ Left open by the builders and checkers:
 9. **figma, a pin the file drops** stays on the layer: bound fields follow it, written values go back to the defaults.
 10. **figma, `check` reads the defaults only,** so a value refused in a pinned mode stops the sync midway.
 11. **figma, older than this round:** in FigCraft, content in a slot of an instance that sits in another instance's slot is not kept, and every run creates it again.
+
+### Released, 26 December 2026
+
+lib and postcss 0.4.3, figma 0.3.3 and the skills plugin 0.3.3 hold the nine answers and the six. query and ui did not change. The packed figma was run headless on FigCraft 0.20.0 and 0.21.0: a file built by 0.3.2 is corrected in one step, and the next run changes nothing. The open points above, 2 to 11, wait.
