@@ -101,7 +101,7 @@ Answers 2 to 6 are built and checked on `nine-answers`, not merged or released. 
 
 Left open by the builders and checkers:
 
-1. **postcss, nested elements (to settle before the release).** The line that repairs a border in dark can replace a right value inherited from an outer element in compact. In 1,200 random stylesheets 178 such values became right and 18 wrong, 15 of them unsaid.
+1. **postcss, nested elements.** *Answered on 26 December 2026: accepted, and the release notes say so.* The line that repairs a border in dark can replace a right value inherited from an outer element in compact. In 1,200 random stylesheets 178 such values became right and 18 wrong, 15 of them unsaid.
 2. **postcss, dark alone against dark with an earlier compact.** Where one line cannot be right for both, the CSS stays as it was and a warning says so. Keep it?
 3. **postcss, the older two-modifier messages.** Should they give the new way out for members too?
 4. **postcss, two messages for one property.** May "is wrong in context" name a property an older message names?
